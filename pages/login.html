@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Login to InsightLoop — your AI-powered feedback intelligence dashboard." />
+  <title>Login — InsightLoop</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- ── Left Brand Panel ────────────────────────────────────── -->
+  <div class="auth-brand">
+    <div class="auth-brand__content">
+
+      <!-- Logo -->
+      <div class="auth-brand__logo">
+        <div class="auth-brand__logo-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <span class="auth-brand__logo-text">InsightLoop</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="auth-brand__headline">
+        Welcome back to your<br>
+        <span>feedback intelligence</span>
+      </h1>
+      <p class="auth-brand__sub">
+        Your customers have been talking. Let's see what they're saying — log in to view your insights, alerts, and AI analysis.
+      </p>
+
+      <!-- Feature pills -->
+      <div class="auth-brand__features" id="brand-features">
+        <div class="auth-brand__feature">
+          <div class="auth-brand__feature-icon" style="background:rgba(108,99,255,0.12);">
+            <i class="bi bi-graph-up-arrow" style="color:var(--color-accent)"></i>
+          </div>
+          <div class="auth-brand__feature-text">
+            <strong>Real-time Dashboard</strong>
+            <span>Live sentiment trends and analytics</span>
+          </div>
+        </div>
+        <div class="auth-brand__feature">
+          <div class="auth-brand__feature-icon" style="background:rgba(255,76,106,0.12);">
+            <i class="bi bi-bell-fill" style="color:var(--color-danger)"></i>
+          </div>
+          <div class="auth-brand__feature-text">
+            <strong>Smart Alerts</strong>
+            <span>Notified the moment issues spike</span>
+          </div>
+        </div>
+        <div class="auth-brand__feature">
+          <div class="auth-brand__feature-icon" style="background:rgba(0,217,192,0.12);">
+            <i class="bi bi-robot" style="color:var(--color-accent-2)"></i>
+          </div>
+          <div class="auth-brand__feature-text">
+            <strong>AI Chat Assistant</strong>
+            <span>Ask anything about your feedback data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative dot grid -->
+    <div class="auth-brand__dots" aria-hidden="true" id="brand-dots"></div>
+  </div>
+
+  <!-- ── Right Form Panel ────────────────────────────────────── -->
+  <div class="auth-form-panel" id="auth-form-panel">
+    <div class="auth-form-card">
+
+      <!-- Header -->
+      <div class="auth-form-card__header">
+        <h1>Sign in</h1>
+        <p>Enter your credentials to access your dashboard</p>
+      </div>
+
+      <!-- Success banner (shown when redirected from register) -->
+      <div class="auth-form__success mb-3" id="register-success">
+        <i class="bi bi-check-circle-fill"></i>
+        Account created successfully! Please log in.
+      </div>
+
+      <!-- Error banner -->
+      <div class="auth-form__error mb-3" id="login-error">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        <span id="login-error-msg">Invalid email or password.</span>
+      </div>
+
+      <!-- Form -->
+      <form class="auth-form" id="login-form" novalidate>
+
+        <!-- Email -->
+        <div class="il-form-group">
+          <label class="il-label" for="login-email">Email Address</label>
+          <input
+            class="il-input"
+            type="email"
+            id="login-email"
+            name="email"
+            placeholder="you@business.com"
+            autocomplete="email"
+            required
+          />
+          <div class="il-invalid-feedback" id="email-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> Please enter a valid email.
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="il-form-group">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="il-label mb-0" for="login-password">Password</label>
+            <a href="#" style="font-size:0.78rem;color:var(--color-text-muted);">Forgot password?</a>
+          </div>
+          <div class="il-input-group">
+            <input
+              class="il-input"
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="il-input-group__icon" id="pw-toggle" aria-label="Toggle password visibility">
+              <i class="bi bi-eye" id="pw-toggle-icon"></i>
+            </button>
+          </div>
+          <div class="il-invalid-feedback" id="password-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> Password is required.
+          </div>
+        </div>
+
+        <!-- Remember Me -->
+        <div class="il-form-group mb-0">
+          <label class="il-checkbox">
+            <input type="checkbox" id="remember-me" name="rememberMe" />
+            Keep me signed in for 30 days
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="il-btn il-btn-primary il-btn-block auth-form__submit" id="login-btn">
+          <span id="login-btn-text">Sign In</span>
+          <i class="bi bi-arrow-right" id="login-btn-icon"></i>
+        </button>
+
+      </form>
+
+      <div class="auth-form__footer">
+        Don't have an account?
+        <a href="register.html">Create one free <i class="bi bi-arrow-right" style="font-size:.75rem"></i></a>
+      </div>
+
+      <!-- Back to home -->
+      <div class="text-center mt-3">
+        <a href="../index.html" style="font-size:0.8rem;color:var(--color-text-muted);">
+          <i class="bi bi-house"></i> Back to homepage
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/pages/auth.js"></script>
+</body>
+</html>

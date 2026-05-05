@@ -1,0 +1,187 @@
+# InsightLoop Frontend Implementation Guide
+
+Welcome to the InsightLoop project! This document is a highly detailed, step-by-step roadmap specifically designed for you to build the frontend. 
+
+**Your Tech Stack:** HTML, CSS, JavaScript (Vanilla JS), Bootstrap / Tailwind CSS (for styling). **No React.**
+
+The backend is already built using Node.js and Express. Your job is to create the user interfaces and connect them to the backend APIs.
+
+---
+
+## 1. Project Structure
+
+Create the following folder structure inside the `frontend` directory:
+
+```text
+frontend/
+├── index.html               # Landing Page (Public)
+├── login.html               # Business Login
+├── register.html            # Business Registration
+├── dashboard.html           # Main Dashboard (Protected)
+├── forms.html               # List of created forms (Protected)
+├── form-builder.html        # Create a new form (Protected)
+├── analytics.html           # Detailed analytics for a form (Protected)
+├── ai-chat.html             # AI Assistant Chat (Protected)
+├── feedback.html            # Public form for customers to fill out
+├── assets/
+│   ├── css/                 # Custom stylesheets
+│   │   ├── style.css        # Global styles
+│   │   └── dashboard.css    # Specific styles for the dashboard
+│   ├── js/                  # JavaScript files
+│   │   ├── api.js           # Helper functions to make backend requests
+│   │   ├── auth.js          # Login/Register logic
+│   │   ├── dashboard.js     # Dashboard logic
+│   │   ├── forms.js         # Form listing & builder logic
+│   │   ├── feedback.js      # Customer feedback submission logic
+│   │   └── ai-chat.js       # AI chat logic
+│   └── images/              # Logos, illustrations, etc.
+```
+
+---
+
+## 2. Connecting to the Backend (The Basics)
+
+The backend is running locally at `http://localhost:5000`. 
+Every time you need to fetch or save data, you will make HTTP requests (using the native `fetch` API) to this URL.
+
+### Authentication & Tokens
+When a user logs in, the backend gives you a **JWT (JSON Web Token)**. 
+- You must save this token in the browser's `localStorage`.
+- For any protected page (like Dashboard, Forms, etc.), you must send this token in the `Authorization` header of your requests.
+
+**Example `assets/js/api.js` setup:**
+```javascript
+const BASE_URL = 'http://localhost:5000/api';
+
+// Helper function to get token
+function getToken() {
+    return localStorage.getItem('insightloop_token');
+}
+
+// Helper function for API calls
+async function fetchAPI(endpoint, options = {}) {
+    const token = getToken();
+    const headers = {
+        'Content-Type': 'application/json',
+        ...options.headers
+    };
+
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${BASE_URL}${endpoint}`, {
+        ...options,
+        headers
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+        throw new Error(data.error || 'API Error');
+    }
+    return data;
+}
+```
+
+---
+
+## 3. Step-by-Step Implementation Roadmap
+
+### Phase 1: Authentication (Login & Register)
+
+**What the Backend is doing:** 
+It has endpoints `/api/auth/register` and `/api/auth/login`. It expects email, password, etc., and validates them. On successful login, it returns a JWT token.
+
+**What you need to do:**
+1. **`register.html`**:
+   - Create a form with inputs: Name, Email, Password, Industry, Phone.
+   - On submit, prevent default behavior (`e.preventDefault()`).
+   - Collect the input values into an object.
+   - Make a `POST` request to `/api/auth/register` using `fetch`.
+   - If successful, redirect the user to `login.html` (`window.location.href = '/login.html'`).
+   - If it fails, show an error message on the screen.
+
+2. **`login.html`**:
+   - Create a form with inputs: Email, Password.
+   - On submit, make a `POST` request to `/api/auth/login`.
+   - **Crucial step:** When the backend responds with the `token`, save it: `localStorage.setItem('insightloop_token', data.token)`.
+   - Redirect to the dashboard: `window.location.href = '/dashboard.html'`.
+
+---
+
+### Phase 2: The Main Dashboard (`dashboard.html`)
+
+**What the Backend is doing:**
+It has an endpoint `GET /api/analytics/dashboard` which calculates total responses, sentiment breakdown (positive/neutral/negative), active forms, and top topics.
+
+**What you need to do:**
+1. **Protection:** At the very top of your `dashboard.js`, check if the token exists. If not, instantly redirect back to `login.html`.
+2. **UI Layout:** Create a sidebar navigation (Dashboard, My Forms, AI Chat, Logout) and a main content area.
+3. **Fetch Data:** When the page loads, call `GET /api/analytics/dashboard`.
+4. **Display Data:**
+   - Update HTML elements (e.g., `<span id="total-responses">0</span>`) with the data from the backend.
+   - Use a charting library like **Chart.js** to draw a pie chart for the Sentiment Breakdown.
+
+---
+
+### Phase 3: Managing Forms (`forms.html` & `form-builder.html`)
+
+**What the Backend is doing:**
+- `GET /api/forms`: Returns an array of forms created by this business.
+- `POST /api/forms`: Expects a title, description, and an array of questions. It saves them and generates a QR Code.
+
+**What you need to do for `forms.html`:**
+1. Call `GET /api/forms`.
+2. Loop through the array of forms and generate HTML cards or table rows dynamically using JavaScript (`document.createElement` or template literals).
+3. Add a "Create New Form" button linking to `form-builder.html`.
+
+**What you need to do for `form-builder.html`:**
+1. Build a UI to add questions dynamically. 
+2. You need an array in JavaScript (e.g., `let questions = []`).
+3. Have a section where the user types a question, selects a type (Rating, Text, Yes/No), and clicks "Add Question". When clicked, push this object to your `questions` array and render it on the screen.
+4. On "Save Form", make a `POST` request to `/api/forms` with the title, description, and the `questions` array.
+5. The backend will return a `qr_code.qr_image_url`. Show this QR code image to the user so they can download it!
+
+---
+
+### Phase 4: Customer Feedback Page (`feedback.html`)
+
+**What the Backend is doing:**
+- `GET /api/feedback/form/:form_id`: A **public** endpoint (no token needed!) that returns the questions for a specific form.
+- `POST /api/feedback/submit`: Accepts the customer's answers and triggers the AI analysis.
+
+**What you need to do:**
+1. This page will be accessed via a QR code link, likely looking like: `feedback.html?form_id=12345`.
+2. **Extract the ID:** Use `new URLSearchParams(window.location.search).get('form_id')` in JS to get the ID.
+3. **Fetch Questions:** Call `GET /api/feedback/form/{form_id}`.
+4. **Render Form:** Loop through the questions and generate HTML form inputs. 
+   - If type is "rating", generate 5 star buttons.
+   - If type is "text", generate a `<textarea>`.
+5. **Submit:** When the customer submits, collect all answers into an array: `[{ question_id: '...', answer_value: '...' }]`.
+6. `POST` to `/api/feedback/submit`. Show a beautiful "Thank You" screen (hide the form, show a success div).
+
+---
+
+### Phase 5: AI Chat Assistant (`ai-chat.html`)
+
+**What the Backend is doing:**
+- `POST /api/ai/query`: Takes a user's text prompt, asks the Python AI microservice, and returns an intelligent answer based on the feedback data.
+
+**What you need to do:**
+1. Build a chat interface (looks like ChatGPT or WhatsApp). A message history area, an input box, and a send button.
+2. When the user types a message and hits send:
+   - Append their message to the chat UI (align right).
+   - Show a "typing..." indicator.
+   - `POST` the text to `/api/ai/query`.
+   - When the response comes back, remove the typing indicator, and append the AI's answer to the chat UI (align left).
+
+---
+
+## Tips for Success (No React)
+
+- **Use Bootstrap or Tailwind via CDN:** Just drop the `<link>` tag in your `<head>` to get instant styling without complex build steps.
+- **Componentization:** Since you don't have React components, create reusable JS functions that return HTML strings. E.g., `function createFormCard(form) { return \`<div class="card">\${form.title}</div>\` }`
+- **Logout:** Logging out is simple. Just run `localStorage.removeItem('insightloop_token')` and `window.location.href = '/login.html'`.
+- **Testing APIs:** Keep the "Network" tab in your Chrome Developer Tools open to see exactly what data the backend is sending back.
+
+Good luck! Start with the Login/Register screens and work your way down.

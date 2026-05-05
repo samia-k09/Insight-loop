@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create your free InsightLoop account and start collecting intelligent customer feedback today." />
+  <title>Register — InsightLoop</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- ── Left Brand Panel ────────────────────────────────────── -->
+  <div class="auth-brand">
+    <div class="auth-brand__content">
+
+      <!-- Logo -->
+      <div class="auth-brand__logo">
+        <div class="auth-brand__logo-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <span class="auth-brand__logo-text">InsightLoop</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="auth-brand__headline">
+        Start understanding your<br>
+        <span>customers today</span>
+      </h1>
+      <p class="auth-brand__sub">
+        Create your free account and set up your first feedback form in minutes. No credit card required.
+      </p>
+
+      <!-- Feature pills -->
+      <div class="auth-brand__features" id="brand-features">
+        <div class="auth-brand__feature">
+          <div class="auth-brand__feature-icon" style="background:rgba(108,99,255,0.12);">
+            <i class="bi bi-ui-checks" style="color:var(--color-accent)"></i>
+          </div>
+          <div class="auth-brand__feature-text">
+            <strong>Build Forms in Minutes</strong>
+            <span>Drag-and-drop builder, no code needed</span>
+          </div>
+        </div>
+        <div class="auth-brand__feature">
+          <div class="auth-brand__feature-icon" style="background:rgba(0,217,192,0.12);">
+            <i class="bi bi-qr-code-scan" style="color:var(--color-accent-2)"></i>
+          </div>
+          <div class="auth-brand__feature-text">
+            <strong>Auto-Generated QR Codes</strong>
+            <span>Ready to print and share instantly</span>
+          </div>
+        </div>
+        <div class="auth-brand__feature">
+          <div class="auth-brand__feature-icon" style="background:rgba(46,204,113,0.12);">
+            <i class="bi bi-cpu" style="color:var(--color-success)"></i>
+          </div>
+          <div class="auth-brand__feature-text">
+            <strong>AI Analysis on Every Response</strong>
+            <span>Sentiment, topics, urgency — automated</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-brand__dots" aria-hidden="true" id="brand-dots"></div>
+  </div>
+
+  <!-- ── Right Form Panel ────────────────────────────────────── -->
+  <div class="auth-form-panel" id="auth-form-panel">
+    <div class="auth-form-card">
+
+      <!-- Header -->
+      <div class="auth-form-card__header">
+        <h1>Create account</h1>
+        <p>Set up your business profile to get started</p>
+      </div>
+
+      <!-- Error banner -->
+      <div class="auth-form__error mb-3" id="register-error">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        <span id="register-error-msg">Registration failed. Please try again.</span>
+      </div>
+
+      <!-- Registration Form -->
+      <form class="auth-form" id="register-form" novalidate>
+
+        <!-- Business Name -->
+        <div class="il-form-group">
+          <label class="il-label" for="reg-name">Business Name</label>
+          <input
+            class="il-input"
+            type="text"
+            id="reg-name"
+            name="name"
+            placeholder="e.g. Spice Garden Restaurant"
+            autocomplete="organization"
+            required
+            minlength="2"
+            maxlength="255"
+          />
+          <div class="il-invalid-feedback" id="name-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> Business name is required (min. 2 characters).
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="il-form-group">
+          <label class="il-label" for="reg-email">Email Address</label>
+          <input
+            class="il-input"
+            type="email"
+            id="reg-email"
+            name="email"
+            placeholder="owner@business.com"
+            autocomplete="email"
+            required
+          />
+          <div class="il-invalid-feedback" id="reg-email-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> Please enter a valid email address.
+          </div>
+        </div>
+
+        <!-- Industry -->
+        <div class="il-form-group">
+          <label class="il-label" for="reg-industry">Industry</label>
+          <select class="il-input" id="reg-industry" name="industry" required>
+            <option value="" disabled selected>Select your industry</option>
+            <option value="Restaurant">Restaurant</option>
+            <option value="Cafe">Cafe / Coffee Shop</option>
+            <option value="Clinic">Clinic / Hospital</option>
+            <option value="Gym">Gym / Fitness Center</option>
+            <option value="Hotel">Hotel / Hospitality</option>
+            <option value="College">College / University</option>
+            <option value="Retail">Retail Store</option>
+            <option value="Salon">Salon / Spa</option>
+            <option value="Other">Other</option>
+          </select>
+          <div class="il-invalid-feedback" id="industry-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> Please select your industry.
+          </div>
+        </div>
+
+        <!-- Phone (optional) -->
+        <div class="il-form-group">
+          <label class="il-label" for="reg-phone">
+            Phone <span style="color:var(--color-text-muted);font-weight:400;text-transform:none;font-size:.78rem">(optional)</span>
+          </label>
+          <input
+            class="il-input"
+            type="tel"
+            id="reg-phone"
+            name="phone"
+            placeholder="e.g. 9876543210"
+            autocomplete="tel"
+            pattern="[0-9]{10,15}"
+          />
+          <div class="il-invalid-feedback" id="phone-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> Enter a valid phone number (10–15 digits).
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="il-form-group">
+          <label class="il-label" for="reg-password">Password</label>
+          <div class="il-input-group">
+            <input
+              class="il-input"
+              type="password"
+              id="reg-password"
+              name="password"
+              placeholder="Minimum 8 characters"
+              autocomplete="new-password"
+              required
+              minlength="8"
+            />
+            <button type="button" class="il-input-group__icon" id="pw-toggle" aria-label="Toggle password">
+              <i class="bi bi-eye" id="pw-toggle-icon"></i>
+            </button>
+          </div>
+          <!-- Password strength -->
+          <div class="pw-strength mt-2" id="pw-strength" style="display:none">
+            <div class="pw-strength__bar">
+              <div class="pw-strength__seg" id="pw-seg-1"></div>
+              <div class="pw-strength__seg" id="pw-seg-2"></div>
+              <div class="pw-strength__seg" id="pw-seg-3"></div>
+              <div class="pw-strength__seg" id="pw-seg-4"></div>
+            </div>
+            <div class="pw-strength__label" id="pw-strength-label">Enter a password</div>
+          </div>
+          <div class="il-invalid-feedback" id="reg-pw-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> Password must be at least 8 characters.
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="il-form-group">
+          <label class="il-label" for="reg-confirm-pw">Confirm Password</label>
+          <div class="il-input-group">
+            <input
+              class="il-input"
+              type="password"
+              id="reg-confirm-pw"
+              name="confirmPassword"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            />
+            <button type="button" class="il-input-group__icon" id="cpw-toggle" aria-label="Toggle confirm password">
+              <i class="bi bi-eye" id="cpw-toggle-icon"></i>
+            </button>
+          </div>
+          <div class="il-invalid-feedback" id="confirm-pw-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> Passwords do not match.
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="il-form-group">
+          <label class="il-checkbox auth-terms">
+            <input type="checkbox" id="reg-terms" name="terms" required />
+            I agree to the
+            <a href="#" style="color:var(--color-accent)">Terms of Service</a>
+            and
+            <a href="#" style="color:var(--color-accent)">Privacy Policy</a>
+          </label>
+          <div class="il-invalid-feedback" id="terms-error" style="display:none">
+            <i class="bi bi-exclamation-circle"></i> You must accept the terms to continue.
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="il-btn il-btn-primary il-btn-block auth-form__submit" id="register-btn">
+          <span id="register-btn-text">Create Account</span>
+          <i class="bi bi-arrow-right" id="register-btn-icon"></i>
+        </button>
+
+      </form>
+
+      <div class="auth-form__footer">
+        Already have an account?
+        <a href="login.html">Sign in <i class="bi bi-arrow-right" style="font-size:.75rem"></i></a>
+      </div>
+
+      <div class="text-center mt-3">
+        <a href="../index.html" style="font-size:0.8rem;color:var(--color-text-muted);">
+          <i class="bi bi-house"></i> Back to homepage
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/pages/auth.js"></script>
+</body>
+</html>

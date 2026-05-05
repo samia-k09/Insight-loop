@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InsightLoop — AI-powered feedback intelligence platform for businesses. Turn customer feedback into actionable insights with real-time sentiment analysis, smart alerts, and AI chat." />
+  <title>InsightLoop — Turn Customer Feedback into Intelligence</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════════════ -->
+<nav class="il-navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a class="il-navbar__brand" href="index.html">
+    <div class="il-navbar__brand-icon">
+      <i class="bi bi-lightning-charge-fill"></i>
+    </div>
+    <span class="il-navbar__brand-text">InsightLoop</span>
+  </a>
+
+  <ul class="il-navbar__nav d-none d-lg-flex ms-auto me-4">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#industries">For Whom</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+  </ul>
+
+  <div class="il-navbar__actions">
+    <a href="pages/login.html" class="il-btn il-btn-ghost il-btn-sm d-none d-md-inline-flex">
+      <i class="bi bi-box-arrow-in-right"></i> Login
+    </a>
+    <a href="pages/register.html" class="il-btn il-btn-primary il-btn-sm">
+      Get Started <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+
+  <button class="il-navbar__toggle d-lg-none" id="nav-toggle" aria-label="Toggle navigation">
+    <i class="bi bi-list"></i>
+  </button>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__grid"></div>
+
+  <div class="container-xl position-relative" style="z-index:2;">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero__content" id="hero-content">
+
+          <div class="hero__badge" id="hero-badge">
+            <span class="hero__badge-dot"></span>
+            AI-Powered Feedback Intelligence
+          </div>
+
+          <h1 class="hero__headline" id="hero-headline">
+            Turn Customer<br>
+            Feedback into<br>
+            <span class="accent">Intelligence</span>
+          </h1>
+
+          <p class="hero__sub" id="hero-sub">
+            InsightLoop helps businesses understand what customers <em>really</em> think —
+            with AI sentiment analysis, real-time smart alerts, and a conversational AI
+            that answers questions about your own feedback data.
+          </p>
+
+          <div class="hero__cta" id="hero-cta">
+            <a href="pages/register.html" class="il-btn il-btn-primary il-btn-lg">
+              Start Free <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#how-it-works" class="il-btn il-btn-ghost il-btn-lg">
+              <i class="bi bi-play-circle"></i> See How It Works
+            </a>
+          </div>
+
+          <div class="hero__stats" id="hero-stats">
+            <div>
+              <div class="hero__stat-val" data-count="500">0</div>
+              <div class="hero__stat-lbl">Businesses Trust Us</div>
+            </div>
+            <div>
+              <div class="hero__stat-val" data-count="50000">0</div>
+              <div class="hero__stat-lbl">Feedback Processed</div>
+            </div>
+            <div>
+              <div class="hero__stat-val" data-count="98">0</div>
+              <div class="hero__stat-lbl">% Satisfaction Rate</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Floating Dashboard Mockup -->
+      <div class="col-lg-5 d-none d-lg-flex justify-content-end" id="hero-visual">
+        <div class="hero__mockup w-100">
+          <div class="hero__mockup-bar">
+            <div class="hero__mockup-dot" style="background:#ff5f57"></div>
+            <div class="hero__mockup-dot" style="background:#febc2e"></div>
+            <div class="hero__mockup-dot" style="background:#28c840"></div>
+            <span class="hero__mockup-title">InsightLoop Dashboard</span>
+          </div>
+
+          <div class="mockup-stat-row">
+            <div class="mockup-stat">
+              <div class="mockup-stat-val" style="color:#6c63ff;">432</div>
+              <div class="mockup-stat-lbl">Total Responses</div>
+            </div>
+            <div class="mockup-stat">
+              <div class="mockup-stat-val" style="color:#2ecc71;">78%</div>
+              <div class="mockup-stat-lbl">Positive</div>
+            </div>
+            <div class="mockup-stat">
+              <div class="mockup-stat-val" style="color:#ff4c6a;">3</div>
+              <div class="mockup-stat-lbl">Alerts</div>
+            </div>
+          </div>
+
+          <div class="mockup-chart-bar">
+            <div class="mcb" style="height:40%"></div>
+            <div class="mcb" style="height:65%"></div>
+            <div class="mcb" style="height:50%"></div>
+            <div class="mcb" style="height:80%"></div>
+            <div class="mcb" style="height:60%"></div>
+            <div class="mcb" style="height:90%"></div>
+            <div class="mcb" style="height:70%"></div>
+            <div class="mcb" style="height:55%; background:var(--color-accent-2)"></div>
+          </div>
+
+          <div class="mockup-tag-row">
+            <span class="mockup-tag badge-positive"><i class="bi bi-emoji-smile"></i> Positive</span>
+            <span class="mockup-tag badge-negative"><i class="bi bi-exclamation-circle"></i> 5 Complaints</span>
+            <span class="mockup-tag badge-high">High Urgency</span>
+            <span class="mockup-tag" style="background:rgba(108,99,255,0.15);color:#6c63ff;border-radius:999px;padding:.2rem .6rem;font-size:.65rem;font-weight:600;">Food Quality</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════════════════════════ -->
+<section id="how-it-works">
+  <div class="container-xl">
+    <div class="text-center mb-5">
+      <div class="section-label mx-auto d-inline-flex">How It Works</div>
+      <h2 class="section-title">From scan to insight in minutes</h2>
+      <p class="section-sub mx-auto text-center">
+        Three simple steps that transform how you collect and understand customer feedback.
+      </p>
+    </div>
+
+    <div class="hiw-steps" id="hiw-steps">
+      <div class="hiw-step">
+        <div class="hiw-step__num">
+          <i class="bi bi-pencil-square" style="color:var(--color-accent)"></i>
+          <span>1</span>
+        </div>
+        <h3>Create Your Form</h3>
+        <p>Build a custom feedback form in minutes using our drag-and-drop form builder. Add rating questions, text responses, and yes/no answers.</p>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-step__num">
+          <i class="bi bi-qr-code-scan" style="color:var(--color-accent-2)"></i>
+          <span>2</span>
+        </div>
+        <h3>Collect via QR Code</h3>
+        <p>A QR code is auto-generated for every form. Print it, display it at your business, and customers scan to submit feedback instantly on their phone.</p>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-step__num">
+          <i class="bi bi-robot" style="color:#ffc947"></i>
+          <span>3</span>
+        </div>
+        <h3>Get AI Insights</h3>
+        <p>Our AI automatically analyzes every response — sentiment, topics, urgency, complaints — and gives you actionable insights and smart alerts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURES
+══════════════════════════════════════════════════════════════ -->
+<section id="features" style="background:linear-gradient(180deg,var(--color-bg),rgba(108,99,255,0.04),var(--color-bg))">
+  <div class="container-xl">
+    <div class="row align-items-center mb-5">
+      <div class="col-md-7">
+        <div class="section-label">Everything You Need</div>
+        <h2 class="section-title">Powerful features for<br>every business</h2>
+      </div>
+      <div class="col-md-5">
+        <p class="section-sub mb-0">From form creation to AI-powered analysis — InsightLoop handles the entire feedback intelligence lifecycle.</p>
+      </div>
+    </div>
+
+    <div class="features-grid" id="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:rgba(108,99,255,0.12);">
+          <i class="bi bi-ui-checks" style="color:var(--color-accent)"></i>
+        </div>
+        <h3>Custom Form Builder</h3>
+        <p>Create feedback forms with ratings (1–5 stars), open-text questions, MCQ, and yes/no questions. No coding needed.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:rgba(0,217,192,0.12);">
+          <i class="bi bi-qr-code" style="color:var(--color-accent-2)"></i>
+        </div>
+        <h3>Instant QR Generation</h3>
+        <p>Every form automatically gets a downloadable QR code. Place it anywhere — tables, receipts, walls, emails.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:rgba(255,201,71,0.12);">
+          <i class="bi bi-graph-up-arrow" style="color:var(--color-warning)"></i>
+        </div>
+        <h3>AI Sentiment Analysis</h3>
+        <p>Our AI reads every response and tags it with sentiment (positive/neutral/negative), urgency level, topics, and key phrases.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:rgba(255,76,106,0.12);">
+          <i class="bi bi-bell-fill" style="color:var(--color-danger)"></i>
+        </div>
+        <h3>Smart Alerts</h3>
+        <p>Get automatically notified when complaint spikes occur — e.g., 5 high-urgency responses in 6 hours. Act before it's too late.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:rgba(108,99,255,0.12);">
+          <i class="bi bi-robot" style="color:var(--color-accent)"></i>
+        </div>
+        <h3>AI Chat Assistant</h3>
+        <p>Ask questions in plain English about your feedback data: "What are the top complaints this month?" and get intelligent answers.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:rgba(46,204,113,0.12);">
+          <i class="bi bi-file-earmark-bar-graph" style="color:var(--color-success)"></i>
+        </div>
+        <h3>PDF Reports</h3>
+        <p>Generate weekly, monthly, or custom date-range reports with charts and summaries — ready to share with your team.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     AI CHAT DEMO
+══════════════════════════════════════════════════════════════ -->
+<section id="ai-demo">
+  <div class="container-xl">
+    <div class="text-center mb-5">
+      <div class="section-label mx-auto d-inline-flex">AI Chat</div>
+      <h2 class="section-title">Ask anything about your feedback</h2>
+      <p class="section-sub mx-auto">No dashboards to decode. Just type a question and get an intelligent answer backed by your real customer data.</p>
+    </div>
+
+    <div class="demo-chat" id="demo-chat">
+      <div class="demo-chat__header">
+        <div class="demo-chat__avatar"><i class="bi bi-robot"></i></div>
+        <div>
+          <div class="demo-chat__name">InsightLoop AI</div>
+          <div class="demo-chat__status">Online · Analyzing your feedback</div>
+        </div>
+      </div>
+
+      <div class="demo-chat__body" id="demo-chat-body">
+        <!-- Messages injected by JS animation -->
+      </div>
+    </div>
+
+    <!-- Suggested prompts -->
+    <div class="row mt-4 g-3" id="demo-prompts">
+      <div class="col-md-3 col-6">
+        <div class="il-card text-center p-3" style="cursor:pointer;border-color:rgba(108,99,255,0.2)">
+          <div style="font-size:.8rem;color:var(--color-text-2)">
+            <i class="bi bi-chat-left-dots" style="color:var(--color-accent);font-size:1.1rem;display:block;margin-bottom:.4rem"></i>
+            "What are top 3 complaints this month?"
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="il-card text-center p-3" style="cursor:pointer;border-color:rgba(108,99,255,0.2)">
+          <div style="font-size:.8rem;color:var(--color-text-2)">
+            <i class="bi bi-graph-up" style="color:var(--color-success);font-size:1.1rem;display:block;margin-bottom:.4rem"></i>
+            "Are ratings improving or declining?"
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="il-card text-center p-3" style="cursor:pointer;border-color:rgba(108,99,255,0.2)">
+          <div style="font-size:.8rem;color:var(--color-text-2)">
+            <i class="bi bi-people" style="color:var(--color-warning);font-size:1.1rem;display:block;margin-bottom:.4rem"></i>
+            "What do customers say about staff?"
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="il-card text-center p-3" style="cursor:pointer;border-color:rgba(108,99,255,0.2)">
+          <div style="font-size:.8rem;color:var(--color-text-2)">
+            <i class="bi bi-exclamation-triangle" style="color:var(--color-danger);font-size:1.1rem;display:block;margin-bottom:.4rem"></i>
+            "Which issues are most urgent right now?"
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     WHO IS IT FOR
+══════════════════════════════════════════════════════════════ -->
+<section id="industries" style="background:linear-gradient(180deg,var(--color-bg),rgba(0,217,192,0.03),var(--color-bg))">
+  <div class="container-xl">
+    <div class="text-center mb-5">
+      <div class="section-label mx-auto d-inline-flex">For Every Business</div>
+      <h2 class="section-title">Built for your industry</h2>
+      <p class="section-sub mx-auto">Whether you run a restaurant, clinic, gym, or college — InsightLoop adapts to your feedback needs.</p>
+    </div>
+
+    <div class="industries-grid" id="industries-grid">
+      <div class="industry-tile">
+        <span class="industry-tile__icon">🍽️</span>
+        <div class="industry-tile__name">Restaurant</div>
+      </div>
+      <div class="industry-tile">
+        <span class="industry-tile__icon">🏥</span>
+        <div class="industry-tile__name">Clinic</div>
+      </div>
+      <div class="industry-tile">
+        <span class="industry-tile__icon">💪</span>
+        <div class="industry-tile__name">Gym</div>
+      </div>
+      <div class="industry-tile">
+        <span class="industry-tile__icon">🎓</span>
+        <div class="industry-tile__name">College</div>
+      </div>
+      <div class="industry-tile">
+        <span class="industry-tile__icon">🏨</span>
+        <div class="industry-tile__name">Hotel</div>
+      </div>
+      <div class="industry-tile">
+        <span class="industry-tile__icon">🛍️</span>
+        <div class="industry-tile__name">Retail</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     TECH STACK
+══════════════════════════════════════════════════════════════ -->
+<section id="tech">
+  <div class="container-xl mb-4 text-center">
+    <p style="font-size:.8rem;color:var(--color-text-muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600;">Powered by modern technology</p>
+  </div>
+  <div class="marquee-track" id="marquee-track">
+    <!-- Duplicated for seamless loop -->
+    <div class="tech-pill"><i class="bi bi-filetype-js" style="color:#f7df1e"></i> Node.js</div>
+    <div class="tech-pill"><i class="bi bi-lightning" style="color:#009688"></i> FastAPI</div>
+    <div class="tech-pill"><i class="bi bi-database" style="color:#4479a1"></i> MySQL</div>
+    <div class="tech-pill"><i class="bi bi-circle-fill" style="color:#47a248"></i> MongoDB</div>
+    <div class="tech-pill"><i class="bi bi-cpu" style="color:#6c63ff"></i> LangChain</div>
+    <div class="tech-pill"><i class="bi bi-stars" style="color:#cc785c"></i> Claude AI</div>
+    <div class="tech-pill"><i class="bi bi-diagram-3" style="color:#00d9c0"></i> LangGraph</div>
+    <div class="tech-pill"><i class="bi bi-search" style="color:#ffc947"></i> FAISS / Chroma</div>
+    <div class="tech-pill"><i class="bi bi-bar-chart" style="color:#ff4c6a"></i> Chart.js</div>
+    <div class="tech-pill"><i class="bi bi-play-circle" style="color:#6c63ff"></i> GSAP</div>
+    <!-- Duplicate for seamless scroll -->
+    <div class="tech-pill"><i class="bi bi-filetype-js" style="color:#f7df1e"></i> Node.js</div>
+    <div class="tech-pill"><i class="bi bi-lightning" style="color:#009688"></i> FastAPI</div>
+    <div class="tech-pill"><i class="bi bi-database" style="color:#4479a1"></i> MySQL</div>
+    <div class="tech-pill"><i class="bi bi-circle-fill" style="color:#47a248"></i> MongoDB</div>
+    <div class="tech-pill"><i class="bi bi-cpu" style="color:#6c63ff"></i> LangChain</div>
+    <div class="tech-pill"><i class="bi bi-stars" style="color:#cc785c"></i> Claude AI</div>
+    <div class="tech-pill"><i class="bi bi-diagram-3" style="color:#00d9c0"></i> LangGraph</div>
+    <div class="tech-pill"><i class="bi bi-search" style="color:#ffc947"></i> FAISS / Chroma</div>
+    <div class="tech-pill"><i class="bi bi-bar-chart" style="color:#ff4c6a"></i> Chart.js</div>
+    <div class="tech-pill"><i class="bi bi-play-circle" style="color:#6c63ff"></i> GSAP</div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container-xl">
+    <div class="text-center mb-5">
+      <div class="section-label mx-auto d-inline-flex">Testimonials</div>
+      <h2 class="section-title">Loved by business owners</h2>
+    </div>
+
+    <div class="testimonials-grid" id="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-card__stars">★★★★★</div>
+        <p class="testimonial-card__quote">"InsightLoop completely changed how we handle customer feedback. We used to ignore most reviews — now we catch problems before they escalate. The AI chat is mind-blowing."</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">R</div>
+          <div>
+            <p class="testimonial-card__name">Rahul Mehta</p>
+            <p class="testimonial-card__biz">Spice Garden Restaurant, Mumbai</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-card__stars">★★★★★</div>
+        <p class="testimonial-card__quote">"We placed QR codes at every bed in our clinic. Patients scan and give feedback in 30 seconds. The sentiment dashboard helped us identify a recurring staff complaint we hadn't noticed."</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar" style="background:linear-gradient(135deg,#00d9c0,#2ecc71)">P</div>
+          <div>
+            <p class="testimonial-card__name">Dr. Priya Nair</p>
+            <p class="testimonial-card__biz">CareFirst Clinic, Bangalore</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-card__stars">★★★★☆</div>
+        <p class="testimonial-card__quote">"The smart alerts are the best part. I got notified the moment our new trainer started getting complaints. We resolved it in a day. Previously, we'd only know after losing 10 members."</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar" style="background:linear-gradient(135deg,#ffc947,#ff8c42)">A</div>
+          <div>
+            <p class="testimonial-card__name">Arjun Singh</p>
+            <p class="testimonial-card__biz">IronEdge Fitness, Delhi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CTA BANNER
+══════════════════════════════════════════════════════════════ -->
+<section style="padding:3rem 0 5rem">
+  <div class="container-xl">
+    <div class="cta-banner" id="cta-banner">
+      <h2 class="section-title mb-3">
+        Ready to understand your <span class="il-gradient-text">customers?</span>
+      </h2>
+      <p>Join 500+ businesses already using InsightLoop to turn feedback into action.</p>
+      <div class="cta-banner__actions">
+        <a href="pages/register.html" class="il-btn il-btn-primary il-btn-lg">
+          Create Free Account <i class="bi bi-arrow-right"></i>
+        </a>
+        <a href="pages/login.html" class="il-btn il-btn-ghost il-btn-lg">
+          <i class="bi bi-box-arrow-in-right"></i> Login
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════════ -->
+<footer class="il-footer">
+  <div class="container-xl">
+    <div class="il-footer__grid">
+      <div class="il-footer__brand">
+        <a href="index.html" class="il-navbar__brand" style="text-decoration:none;">
+          <div class="il-navbar__brand-icon" style="width:32px;height:32px;font-size:1rem">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <span class="il-navbar__brand-text">InsightLoop</span>
+        </a>
+        <p>AI-powered feedback intelligence for businesses. Turn customer voices into competitive advantage.</p>
+      </div>
+      <div class="il-footer__col">
+        <h4>Platform</h4>
+        <a href="pages/register.html">Get Started</a>
+        <a href="pages/login.html">Login</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+      <div class="il-footer__col">
+        <h4>Project</h4>
+        <a href="#">College Minor Project — Group I-G4</a>
+        <a href="#tech">Tech Stack</a>
+        <a href="#">Documentation</a>
+      </div>
+    </div>
+    <div class="il-footer__bottom">
+      <span>&copy; 2026 InsightLoop — College Minor Project (Group I-G4)</span>
+      <span>Built with <i class="bi bi-heart-fill" style="color:var(--color-danger)"></i> using Node.js, FastAPI &amp; Claude AI</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- Shared Config -->
+<script src="js/config.js"></script>
+<!-- Page JS -->
+<script src="js/pages/index.js"></script>
+
+</body>
+</html>
